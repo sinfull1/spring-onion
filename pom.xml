@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        Parent: Spring Boot BOM — gives all sub-modules managed dependency
+        versions without repeating version numbers in child POMs.
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.0.5</version>
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+
+    <groupId>com.example</groupId>
+    <artifactId>onion-parent</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>spring-onion</name>
+    <description>spring-onion — Onion Architecture reference project</description>
+
+    <!-- ── Sub-modules ─────────────────────────────────────────────────────── -->
+    <!--
+        Build order: Maven resolves inter-module dependencies automatically.
+        onion-common is built first because onion-addition depends on it.
+    -->
+    <modules>
+        <module>onion-common</module>
+        <module>onion-addition</module>
+    </modules>
+
+    <!-- ── Shared properties ──────────────────────────────────────────────── -->
+    <properties>
+        <java.version>25</java.version>
+    </properties>
+
+    <!--
+        No <dependencies> here — each sub-module declares only what it needs.
+        Common versions (Spring Boot, Lombok) are inherited from
+        spring-boot-starter-parent via the BOM.
+    -->
+
+</project>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.example</groupId>
+        <artifactId>onion-parent</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>onion-common</artifactId>
+    <packaging>jar</packaging>
+    <name>onion-common</name>
+    <description>
+        Generic contracts and base implementations shared across all business modules.
+        Pure Java library — no Spring dependency.
+    </description>
+
+    <dependencies>
+        <!--
+            Lombok is compile-time only.
+            The module-info declares: requires static lombok;
+        -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <!--
+        No spring-boot-maven-plugin here.
+        This module produces a plain library JAR, not an executable fat-JAR.
+    -->
+
+</project>
