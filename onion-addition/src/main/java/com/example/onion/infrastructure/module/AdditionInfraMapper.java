@@ -5,8 +5,8 @@ import com.example.onion.infrastructure.module.controllers.AdditionRequest;
 
 public class AdditionInfraMapper {
 
-    public static AdditionDocument fromRequest(AdditionRequest request) {
-        return new AdditionDocument(null, request.feature1(), request.feature2(), null);
+    public static AdditionContext toContext(AdditionRequest request) {
+        return new AdditionContext(null, request.feature1(), request.feature2());
     }
 
     public static AdditionContext toContext(AdditionDocument document) {

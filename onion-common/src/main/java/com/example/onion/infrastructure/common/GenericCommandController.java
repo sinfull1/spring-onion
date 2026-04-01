@@ -1,13 +1,13 @@
 package com.example.onion.infrastructure.common;
 
-public abstract class GenericCommandController<Req, Doc extends BaseDocument> {
+public abstract class GenericCommandController<Req, T> {
 
-    protected abstract Doc toDocument(Req request);
+    protected abstract T toInput(Req request);
 
-    protected abstract Doc executeActivity(Doc document);
+    protected abstract T executeActivity(T input);
 
-    protected Doc handle(Req request) {
-        Doc document = toDocument(request);
-        return executeActivity(document);
+    protected T handle(Req request) {
+        T input = toInput(request);
+        return executeActivity(input);
     }
 }

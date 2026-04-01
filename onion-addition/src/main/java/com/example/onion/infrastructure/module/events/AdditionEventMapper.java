@@ -1,15 +1,15 @@
 package com.example.onion.infrastructure.module.events;
 
-import com.example.onion.infrastructure.module.AdditionDocument;
+import com.example.onion.application.module.AdditionContext;
 
 public class AdditionEventMapper {
 
-    public static AdditionEvent toEvent(AdditionDocument document) {
+    public static AdditionEvent toEvent(AdditionContext context) {
         return new AdditionEvent(
-                document.getDocumentId(),
-                document.getFeature1(),
-                document.getFeature2(),
-                document.getResult()
+                context.getEntityId(),
+                context.getFeature1(),
+                context.getFeature2(),
+                context.getResult()
         );
     }
 }

@@ -1,7 +1,7 @@
 package com.example.onion.infrastructure.common;
 
 import com.example.onion.application.common.GenericRepo;
-import org.springframework.stereotype.Component;
+
 
 import java.util.Collection;
 import java.util.List;

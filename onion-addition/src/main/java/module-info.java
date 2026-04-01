@@ -56,6 +56,4 @@ module onion.addition {
         to spring.core, spring.beans;
     opens com.example.onion.infrastructure.module.repository
         to spring.core, spring.beans, spring.context;
-    opens com.example.onion.infrastructure.module.ports.inbound
-        to spring.core;
 }
